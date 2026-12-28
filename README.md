@@ -88,15 +88,14 @@
 
 ### GitHub stats
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=saumaditya-chakraborty&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" alt="GitHub stats" />
+  <img height="170" src="./assets/github-stats.svg" alt="GitHub stats" />
   <img height="170" src="https://streak-stats.demolab.com/?user=saumaditya-chakraborty&theme=tokyonight&hide_border=true&background=0d1117" alt="GitHub streak" />
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=saumaditya-chakraborty&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" alt="Top languages" />
+  <img src="./assets/top-langs.svg" alt="Top languages" />
 </p>
-
----
+-----------------------------------------
 
 ### Contribution snake
 <picture>
