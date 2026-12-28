@@ -6,11 +6,11 @@
 ---
 
 ### About me
-- 🎓 **CSE Undergrad** at National Institute of Technology (NIT) Durgapur
-- ⚡ **Competitive Programming:** Codeforces (`saumya_CSE`), LeetCode (`Saumaditya_2029`), CodeChef (`saumaditya_24`), AtCoder (`SAUMADITYA_CSE`), GeeksforGeeks (`saumyachakr2dml`), and Codolio (`Saumaditya_2029`)
-- 🛠️ **Building:** Full-stack web apps with Go & Next.js (including *worksphere* and *EDUJEE*)
-- 🌱 **Open Source:** GSSoC 2026 contributor
-- 🎙️ **Community:** Quizzing & design at QUIZINC
+-  **CSE Undergrad** at National Institute of Technology (NIT) Durgapur
+- **Competitive Programming:** Codeforces (`saumya_CSE`), LeetCode (`Saumaditya_2029`), CodeChef (`saumaditya_24`), AtCoder (`SAUMADITYA_CSE`) and Codolio (`Saumaditya_2029`)
+- **Building:** Full-stack web apps with Go (*FREELANCEX*) & Next.js 
+- **Open Source:** GSSoC 2026 contributor
+- **Community:** *QUIZINC* and *GNU/LINUX USERS' GROUP*
 
 ---
 
