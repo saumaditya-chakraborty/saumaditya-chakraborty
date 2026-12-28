@@ -1,6 +1,6 @@
 <!-- Animated Header -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=180&section=header&text=Saumaditya%20Chakraborty&fontSize=38&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=CSE%20Undergrad%20%40%20NIT%20Durgapur%20%7C%20CP%20%26%20Full-Stack&descAlignY=58&descSize=16" width="100%" />
+  <img src="./assets/profile_header.svg" alt="Saumaditya Chakraborty - CSE Undergrad at NIT Durgapur" width="100%" />
 </p>
 
 <!-- Profile Introduction -->
