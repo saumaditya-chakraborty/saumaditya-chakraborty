@@ -1,6 +1,6 @@
 <!-- Full-width animated marquee header -->
 <p align="center">
-  <img src="./assets/profile_header.svg" alt="Saumaditya Chakraborty - Competitive Programmer, Backend Developer, NIT Durgapur" width="100%" />
+  <img src="./assets/profile_header.svg" alt="SAUMADITYA CHAKRABORTY- Competitive Programmer, Backend Developer, NIT Durgapur" width="100%" />
 </p>
 
 ---
