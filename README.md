@@ -1,14 +1,21 @@
-<!-- Full-width animated marquee header -->
-<p align="center">
-  <img src="./assets/profile_header.svg" alt="SAUMADITYA CHAKRABORTY- Competitive Programmer, Backend Developer, NIT Durgapur" width="100%" />
-</p>
+<!-- Side-by-side ASCII portrait + animated marquee header -->
+<table>
+  <tr>
+    <td align="center" valign="middle" width="220">
+      <img src="./assets/ascii-portrait.png" alt="Saumaditya Chakraborty ASCII portrait" width="200" />
+    </td>
+    <td align="center" valign="middle">
+      <img src="./assets/profile_header.svg" alt="SAUMADITYA CHAKRABORTY - Competitive Programmer, Backend Developer, NIT Durgapur" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ---
 
 ### About me
--  **CSE Undergrad** at National Institute of Technology (NIT) Durgapur
+- **CSE Undergrad** at National Institute of Technology (NIT) Durgapur
 - **Competitive Programming:** Codeforces (`saumya_CSE`), LeetCode (`Saumaditya_2029`), CodeChef (`saumaditya_24`), AtCoder (`SAUMADITYA_CSE`) and Codolio (`Saumaditya_2029`)
-- **Building:** Full-stack web apps with Go (*FREELANCEX*) & Next.js 
+- **Building:** Full-stack web apps with Go (*FREELANCEX*) & Next.js
 - **Open Source:** GSSoC 2026 contributor
 - **Community:** *QUIZINC* and *GNU/LINUX USERS' GROUP*
 
@@ -95,7 +102,8 @@
 <p align="center">
   <img src="./assets/top-langs.svg" alt="Top languages" />
 </p>
------------------------------------------
+
+---
 
 ### Contribution snake
 <picture>
