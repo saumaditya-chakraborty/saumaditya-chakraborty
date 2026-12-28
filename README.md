@@ -3,11 +3,12 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=180&section=header&text=Saumaditya%20Chakraborty&fontSize=38&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=CSE%20Undergrad%20%40%20NIT%20Durgapur%20%7C%20CP%20%26%20Full-Stack&descAlignY=58&descSize=16" width="100%" />
 </p>
 
-<!-- Animated Typing SVG -->
+<!-- Profile Introduction -->
 <p align="center">
-  <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=38BDF8&center=true&vCenter=true&width=600&lines=Competitive+Programmer+(C%2B%2B);Backend+Developer+(Go+%7C+Fiber+%7C+PostgreSQL);Building+full-stack+apps+with+Next.js;Quizzing+%26+Design+%40+QUIZINC" alt="Typing SVG" />
-  </a>
+  <strong><code>Competitive Programmer (C++)</code></strong><br>
+  <strong><code>Backend Developer (Go | Fiber | PostgreSQL)</code></strong><br>
+  <strong><code>Building full-stack apps with Next.js</code></strong><br>
+  <strong><code>Quizzing &amp; Design @ QUIZINC</code></strong>
 </p>
 
 ---
