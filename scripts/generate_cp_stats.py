@@ -156,39 +156,132 @@ cf_solved_count = len(cf_solved)
 if not cf_solved_count:
     cf_solved_count = cached_value("cf_solved_count")
 
+
 # ==========================================
 # 2. LEETCODE
 # ==========================================
 
-log("Fetching LeetCode...")
+def fetch_leetcode(user):
 
-lc_data = safe_json(
-    f"https://alfa-leetcode-api.onrender.com/{LC_USER}/solved"
-)
+    log("Fetching LeetCode...")
 
-if isinstance(lc_data, dict) and "solvedProblem" in lc_data:
+    query = """
+    query userProblemsSolved($username: String!) {
+        matchedUser(username: $username) {
+            username
+            submitStatsGlobal {
+                acSubmissionNum {
+                    difficulty
+                    count
+                }
+            }
+        }
+    }
+    """
 
+    payload = {
+        "query": query,
+        "variables": {
+            "username": user
+        }
+    }
+
+    headers = {
+        "Content-Type": "application/json",
+        "Referer": "https://leetcode.com/",
+        "Origin": "https://leetcode.com",
+        "User-Agent": "Mozilla/5.0"
+    }
+
+    # First attempt: Official LeetCode GraphQL API
     try:
-        solved = int(lc_data["solvedProblem"])
+        response = requests.post(
+            "https://leetcode.com/graphql",
+            json=payload,
+            headers=headers,
+            timeout=25
+        )
 
-        if solved >= 0:
-            cache["lc_solved"] = solved
+        response.raise_for_status()
+        result = response.json()
 
-            cache["lc_split"] = [
-                int(lc_data.get("easySolved", 0)),
-                int(lc_data.get("mediumSolved", 0)),
-                int(lc_data.get("hardSolved", 0)),
+        matched_user = (
+            result.get("data", {}).get("matchedUser")
+        )
+
+        if matched_user:
+            stats = matched_user.get(
+                "submitStatsGlobal", {}
+            ).get("acSubmissionNum", [])
+
+            counts = {
+                item["difficulty"]: int(item["count"])
+                for item in stats
+            }
+
+            total = counts.get("All")
+
+            if total is None:
+                total = sum(
+                    counts.get(level, 0)
+                    for level in ("Easy", "Medium", "Hard")
+                )
+
+            split = [
+                counts.get("Easy", 0),
+                counts.get("Medium", 0),
+                counts.get("Hard", 0)
             ]
 
-            log(f"LeetCode fetched: {solved}")
+            if total > 0:
+                log(f"LeetCode GraphQL success: {total}")
+                return total, split
 
-    except (ValueError, TypeError):
-        log("Invalid LeetCode data.")
+            log("GraphQL returned zero. Trying backup API.")
 
-else:
-    log("LeetCode API unavailable. Using cache.")
+        else:
+            log("LeetCode user not found in GraphQL response.")
+
+    except (requests.RequestException, ValueError, TypeError) as e:
+        log(f"LeetCode GraphQL failed: {e}")
+
+    # Second attempt: Alfa LeetCode API
+    try:
+        data = safe_json(
+            f"https://alfa-leetcode-api.onrender.com/{user}/solved"
+        )
+
+        if isinstance(data, dict):
+            total = int(data.get("solvedProblem", 0))
+
+            if total > 0:
+                split = [
+                    int(data.get("easySolved", 0)),
+                    int(data.get("mediumSolved", 0)),
+                    int(data.get("hardSolved", 0))
+                ]
+
+                log(f"LeetCode backup API success: {total}")
+                return total, split
+
+    except (ValueError, TypeError) as e:
+        log(f"LeetCode backup API failed: {e}")
+
+    log("All LeetCode APIs failed. Using cached value.")
+
+    return None, None
+
+lc_live, lc_split = fetch_leetcode(LC_USER)
+
+if lc_live is not None and lc_live > 0:
+    cache["lc_solved"] = lc_live
+    cache["lc_split"] = lc_split
 
 lc_solved = cached_value("lc_solved")
+
+log(f"Final LeetCode count: {lc_solved}")
+
+
 
 # ==========================================
 # 3. CODECHEF
