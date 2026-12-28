@@ -171,5 +171,11 @@
   ],
   "cf_solved_count": 168,
   "cc_solved": 175,
-  "ac_solved": 52
+  "ac_solved": 52,
+  "lc_solved": 562,
+  "lc_split": [
+    221,
+    310,
+    31
+  ]
 }
