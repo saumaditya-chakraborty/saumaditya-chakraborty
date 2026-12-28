@@ -1,11 +1,14 @@
+
 import json
 import os
 import re
 import time
 from collections import Counter
 
+import matplotlib
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
-import numpy as np
 import requests
 
 CF_HANDLE = "saumya_CSE"
@@ -16,19 +19,18 @@ GFG_USER = "saumyachakr2dml"
 
 OUT_DIR = "assets"
 CACHE_PATH = "data/cp_cache.json"
-os.makedirs(OUT_DIR, exist_ok=True)
-os.makedirs(os.path.dirname(CACHE_PATH), exist_ok=True)
 
-# Optional fallback counts (used only when live fetch returns None and cache has no value)
+os.makedirs(OUT_DIR, exist_ok=True)
+os.makedirs("data", exist_ok=True)
+
 MANUAL_OVERRIDES = {
     "codechef": int(os.getenv("CC_FALLBACK_SOLVED", "0")),
     "gfg": int(os.getenv("GFG_FALLBACK_SOLVED", "0")),
 }
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9",
+    "User-Agent": "Mozilla/5.0",
+    "Accept": "application/json,text/html,*/*",
 }
 
 BG = "#0d1117"
@@ -47,173 +49,420 @@ plt.rcParams.update({
     "grid.color": GRID,
 })
 
+session = requests.Session()
+session.headers.update(HEADERS)
+
+def log(message):
+    print(f"[INFO] {message}")
 
 def load_cache():
-    if os.path.exists(CACHE_PATH):
-        try:
-            with open(CACHE_PATH, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception:
-            pass
-    return {}
-
+    try:
+        with open(CACHE_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, dict) else {}
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
+        return {}
 
 def save_cache(data):
-    with open(CACHE_PATH, "w", encoding="utf-8") as f:
+    temp_path = CACHE_PATH + ".tmp"
+
+    with open(temp_path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 
+    os.replace(temp_path, CACHE_PATH)
 
-def get_resp(url, retries=2, timeout=18):
-    for i in range(retries):
+def get_resp(url, retries=3, timeout=20):
+    for attempt in range(retries):
         try:
-            r = requests.get(url, headers=HEADERS, timeout=timeout)
-            if r.status_code == 200 and r.text:
-                return r
-            print(f"[WARN] {url} -> HTTP {r.status_code}")
-        except Exception as e:
-            print(f"[WARN] {url} -> {e}")
-        time.sleep(1.2 * (i + 1))
+            response = session.get(url, timeout=timeout)
+
+            if response.status_code == 200:
+                return response
+
+            log(f"HTTP {response.status_code}: {url}")
+
+        except requests.RequestException as e:
+            log(f"Request failed: {e}")
+
+        if attempt < retries - 1:
+            time.sleep(2 * (attempt + 1))
+
     return None
 
-
 def safe_json(url):
-    r = get_resp(url)
-    if not r:
-        return None
-    try:
-        return r.json()
-    except Exception:
+    response = get_resp(url)
+
+    if response is None:
         return None
 
+    try:
+        return response.json()
+    except ValueError:
+        log(f"Invalid JSON response: {url}")
+        return None
 
 cache = load_cache()
 
-# ---------- 1. CODEFORCES ----------
-cf_status = safe_json(f"https://codeforces.com/api/user.status?handle={CF_HANDLE}")
-cf_solved = {}
-verdicts = Counter()
+def cached_value(key, fallback=0):
+    value = cache.get(key)
+
+    if isinstance(value, (int, float)) and value >= 0:
+        return int(value)
+
+    return fallback
+
+# ==========================================
+# 1. CODEFORCES
+# ==========================================
+
+log("Fetching Codeforces...")
+
+cf_data = safe_json(
+    f"https://codeforces.com/api/user.status?handle={CF_HANDLE}"
+)
+
+cf_solved = set()
 cf_total_subs = 0
+verdicts = Counter()
 
-if cf_status and cf_status.get("status") == "OK":
-    for sub in cf_status["result"]:
+if isinstance(cf_data, dict) and cf_data.get("status") == "OK":
+
+    for sub in cf_data.get("result", []):
         cf_total_subs += 1
-        v = sub.get("verdict", "OTHER")
-        verdicts[v] += 1
-        if v == "OK":
-            p = sub.get("problem", {})
-            cf_solved[f"{p.get('contestId')}-{p.get('index')}"] = p
+
+        verdicts[sub.get("verdict", "OTHER")] += 1
+
+        if sub.get("verdict") == "OK":
+            problem = sub.get("problem", {})
+
+            contest_id = problem.get("contestId")
+            index = problem.get("index")
+
+            if contest_id is not None and index is not None:
+                cf_solved.add(f"{contest_id}-{index}")
+
+    cache["cf_problems"] = sorted(cf_solved)
     cache["cf_solved_count"] = len(cf_solved)
+
+    log(f"Codeforces fetched: {len(cf_solved)}")
+
 else:
-    cf_solved = {f"{p.get('contestId')}-{p.get('index')}": p for p in cache.get("cf_problems", [])}
+    log("Codeforces API unavailable. Using cache.")
 
-cf_solved_count = len(cf_solved) if cf_solved else cache.get("cf_solved_count", 0)
+    cf_solved = set(cache.get("cf_problems", []))
 
-# ---------- 2. LEETCODE ----------
-lc_data = safe_json(f"https://alfa-leetcode-api.onrender.com/{LC_USER}/solved")
-if lc_data and "solvedProblem" in lc_data:
-    cache["lc_solved"] = int(lc_data["solvedProblem"])
-    cache["lc_split"] = [
-        int(lc_data.get("easySolved", 0)),
-        int(lc_data.get("mediumSolved", 0)),
-        int(lc_data.get("hardSolved", 0)),
-    ]
-lc_solved = cache.get("lc_solved", 0)
+cf_solved_count = len(cf_solved)
 
-# ---------- 3. CODECHEF ----------
+if not cf_solved_count:
+    cf_solved_count = cached_value("cf_solved_count")
+
+# ==========================================
+# 2. LEETCODE
+# ==========================================
+
+log("Fetching LeetCode...")
+
+lc_data = safe_json(
+    f"https://alfa-leetcode-api.onrender.com/{LC_USER}/solved"
+)
+
+if isinstance(lc_data, dict) and "solvedProblem" in lc_data:
+
+    try:
+        solved = int(lc_data["solvedProblem"])
+
+        if solved >= 0:
+            cache["lc_solved"] = solved
+
+            cache["lc_split"] = [
+                int(lc_data.get("easySolved", 0)),
+                int(lc_data.get("mediumSolved", 0)),
+                int(lc_data.get("hardSolved", 0)),
+            ]
+
+            log(f"LeetCode fetched: {solved}")
+
+    except (ValueError, TypeError):
+        log("Invalid LeetCode data.")
+
+else:
+    log("LeetCode API unavailable. Using cache.")
+
+lc_solved = cached_value("lc_solved")
+
+# ==========================================
+# 3. CODECHEF
+# ==========================================
+
 def fetch_codechef(user):
-    # Try community API first
-    data = safe_json(f"https://codechef-api.vercel.app/handle/{user}")
-    if isinstance(data, dict):
-        for k in ("totalProblemsSolved", "problemsSolved", "fullySolved"):
-            if isinstance(data.get(k), int):
-                return data[k]
 
-    # HTML fallbacks (current & legacy CodeChef profile markers)
-    r = get_resp(f"https://www.codechef.com/users/{user}")
-    if r:
+    log("Trying CodeChef API...")
+
+    data = safe_json(
+        f"https://codechef-api.vercel.app/handle/{user}"
+    )
+
+    if isinstance(data, dict):
+
+        for key in (
+            "totalProblemsSolved",
+            "problemsSolved",
+            "fullySolved",
+        ):
+
+            value = data.get(key)
+
+            if isinstance(value, int) and value >= 0:
+                return value
+
+    log("Trying CodeChef HTML...")
+
+    response = get_resp(
+        f"https://www.codechef.com/users/{user}"
+    )
+
+    if response:
+
         patterns = [
             r"Total Problems Solved:\s*(\d+)",
             r"Problems Solved\s*</h\d>\s*<[^>]*>\s*(\d+)",
             r'"totalSolved"\s*:\s*(\d+)',
         ]
-        for pat in patterns:
-            m = re.search(pat, r.text, re.I)
-            if m:
-                return int(m.group(1))
+
+        for pattern in patterns:
+
+            match = re.search(
+                pattern,
+                response.text,
+                re.IGNORECASE,
+            )
+
+            if match:
+                return int(match.group(1))
+
     return None
 
+log("Fetching CodeChef...")
 
 cc_live = fetch_codechef(CC_USER)
+
 if cc_live is not None:
     cache["cc_solved"] = cc_live
-cc_solved = cache.get("cc_solved")
-if cc_solved is None:
-    cc_solved = MANUAL_OVERRIDES["codechef"]
+    log(f"CodeChef fetched: {cc_live}")
 
-# ---------- 4. ATCODER ----------
-ac_data = safe_json(f"https://kenkoooo.com/atcoder/atcoder-api/v3/user/ac_rank?user={AC_USER}")
-if ac_data and "count" in ac_data:
-    cache["ac_solved"] = int(ac_data["count"])
-ac_solved = cache.get("ac_solved", 0)
+else:
+    log("CodeChef live fetch failed.")
 
-# ---------- 5. GEEKSFORGEEKS ----------
+cc_solved = cached_value(
+    "cc_solved",
+    MANUAL_OVERRIDES["codechef"],
+)
+
+# ==========================================
+# 4. ATCODER
+# ==========================================
+
+log("Fetching AtCoder...")
+
+ac_data = safe_json(
+    f"https://kenkoooo.com/atcoder/atcoder-api/v3/user/ac_rank?user={AC_USER}"
+)
+
+if isinstance(ac_data, dict) and "count" in ac_data:
+
+    try:
+        count = int(ac_data["count"])
+
+        if count >= 0:
+            cache["ac_solved"] = count
+            log(f"AtCoder fetched: {count}")
+
+    except (ValueError, TypeError):
+        log("Invalid AtCoder response.")
+
+else:
+    log("AtCoder API unavailable. Using cache.")
+
+ac_solved = cached_value("ac_solved")
+
+# ==========================================
+# 5. GEEKSFORGEEKS
+# ==========================================
+
 def fetch_gfg(user):
-    # Try community API first
-    data = safe_json(f"https://geeks-for-geeks-api.vercel.app/{user}")
-    if isinstance(data, dict):
-        info = data.get("info") or {}
-        if isinstance(info.get("totalProblemsSolved"), int):
-            return info["totalProblemsSolved"]
 
-    # Try GFG profile JSON/HTML patterns
-    r = get_resp(f"https://www.geeksforgeeks.org/profile/{user}")
-    if r:
+    log("Trying GFG API...")
+
+    data = safe_json(
+        f"https://geeks-for-geeks-api.vercel.app/{user}"
+    )
+
+    if isinstance(data, dict):
+
+        info = data.get("info") or {}
+
+        value = info.get("totalProblemsSolved")
+
+        if isinstance(value, int) and value >= 0:
+            return value
+
+    log("Trying GFG HTML...")
+
+    response = get_resp(
+        f"https://www.geeksforgeeks.org/profile/{user}"
+    )
+
+    if response:
+
         patterns = [
             r'"total_problems_solved"\s*:\s*(\d+)',
             r'"problemsSolved"\s*:\s*(\d+)',
             r"Problems Solved\s*</[^>]+>\s*<[^>]+>\s*(\d+)",
         ]
-        for pat in patterns:
-            m = re.search(pat, r.text, re.I)
-            if m:
-                return int(m.group(1))
+
+        for pattern in patterns:
+
+            match = re.search(
+                pattern,
+                response.text,
+                re.IGNORECASE,
+            )
+
+            if match:
+                return int(match.group(1))
+
     return None
 
+log("Fetching GeeksforGeeks...")
 
 gfg_live = fetch_gfg(GFG_USER)
+
 if gfg_live is not None:
     cache["gfg_solved"] = gfg_live
-gfg_solved = cache.get("gfg_solved")
-if gfg_solved is None:
-    gfg_solved = MANUAL_OVERRIDES["gfg"]
+    log(f"GFG fetched: {gfg_live}")
+
+else:
+    log("GFG live fetch failed.")
+
+gfg_solved = cached_value(
+    "gfg_solved",
+    MANUAL_OVERRIDES["gfg"],
+)
+
+# ==========================================
+# 6. SAVE CACHE
+# ==========================================
 
 save_cache(cache)
 
-# ---------- 6. CROSS-PLATFORM COMPARISON ----------
-platforms = ["Codeforces", "LeetCode", "CodeChef", "AtCoder", "GFG"]
-totals = [cf_solved_count, lc_solved, cc_solved, ac_solved, gfg_solved]
-p_colors = ["#1f8acb", "#ffa116", "#8b5a2b", "#c9d1d9", "#2f8d46"]
+log("Cache saved successfully.")
 
-fig, ax = plt.subplots(figsize=(9, 4))
-bars = ax.bar(platforms, totals, color=p_colors, edgecolor=BG, linewidth=1)
-ymax = max(totals) if totals else 1
-for bar, val in zip(bars, totals):
+# ==========================================
+# 7. CROSS-PLATFORM COMPARISON
+# ==========================================
+
+platforms = [
+    "Codeforces",
+    "LeetCode",
+    "CodeChef",
+    "AtCoder",
+    "GFG",
+]
+
+totals = [
+    cf_solved_count,
+    lc_solved,
+    cc_solved,
+    ac_solved,
+    gfg_solved,
+]
+
+colors = [
+    "#1f8acb",
+    "#ffa116",
+    "#8b5a2b",
+    "#c9d1d9",
+    "#2f8d46",
+]
+
+grand_total = sum(totals)
+
+fig, ax = plt.subplots(figsize=(10, 4.5))
+
+bars = ax.bar(
+    platforms,
+    totals,
+    color=colors,
+    edgecolor=BG,
+    linewidth=1,
+    width=0.65,
+)
+
+ymax = max(totals, default=0)
+
+offset = max(2, ymax * 0.015)
+
+for bar, value in zip(bars, totals):
+
     ax.text(
         bar.get_x() + bar.get_width() / 2,
-        val + max(2, ymax * 0.015),
-        str(val),
+        value + offset,
+        str(value),
         ha="center",
         va="bottom",
         fontsize=10,
         fontweight="bold",
         color=TEXT,
     )
-ax.set_ylim(0, ymax * 1.15 if ymax else 10)
-ax.set_title(f"Cross-Platform Problems Solved — Grand Total: {sum(totals)}", fontsize=12, pad=12)
-ax.set_ylabel("Problems Solved")
-ax.grid(axis="y", linestyle="--", alpha=0.5)
-plt.tight_layout()
-plt.savefig(f"{OUT_DIR}/platform_comparison.svg", facecolor=BG)
-plt.close()
 
-print(f"Done -> CF:{cf_solved_count}, LC:{lc_solved}, CC:{cc_solved}, AC:{ac_solved}, GFG:{gfg_solved}")
+ax.set_ylim(
+    0,
+    ymax * 1.15 if ymax > 0 else 10,
+)
+
+ax.set_title(
+    f"Cross-Platform Problems Solved — Grand Total: {grand_total}",
+    fontsize=12,
+    pad=12,
+)
+
+ax.set_ylabel("Problems Solved")
+
+ax.grid(
+    axis="y",
+    linestyle="--",
+    alpha=0.5,
+)
+
+ax.set_axisbelow(True)
+
+plt.tight_layout()
+
+output_path = os.path.join(
+    OUT_DIR,
+    "platform_comparison.svg",
+)
+
+plt.savefig(
+    output_path,
+    format="svg",
+    facecolor=BG,
+    bbox_inches="tight",
+)
+
+plt.close(fig)
+
+# ==========================================
+# 8. FINAL SUMMARY
+# ==========================================
+
+print("\n========== CP STATISTICS ==========")
+
+for platform, total in zip(platforms, totals):
+    print(f"{platform:<15}: {total}")
+
+print("-----------------------------------")
+print(f"{'GRAND TOTAL':<15}: {grand_total}")
+print("===================================")
+
+print(f"\nDone -> {output_path}")
