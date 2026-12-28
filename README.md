@@ -14,9 +14,53 @@
 
 ### About me
 - 🎓 **CSE Undergrad** at National Institute of Technology (NIT) Durgapur
-- ⚡ **Competitive Programming:** Active on Codeforces (`saumya_CSE`), LeetCode, CodeChef, and AtCoder
+- ⚡ **Competitive Programming:** Active on Codeforces (`saumya_CSE`), LeetCode, CodeChef, AtCoder, and GeeksforGeeks
 - 🛠️ **Building:** Full-stack web apps with Go & Next.js (including *worksphere* and *EDUJEE*)
 - 🌱 **Open Source:** GSSoC 2026 contributor
+
+---
+
+### Competitive Programming Profiles
+<p>
+  <a href="https://codeforces.com/profile/saumya_CSE">
+    <img src="https://img.shields.io/badge/Codeforces-saumya__CSE-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white" />
+  </a>
+  <a href="https://leetcode.com/u/Saumaditya_2029">
+    <img src="https://img.shields.io/badge/LeetCode-Saumaditya__2029-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" />
+  </a>
+  <a href="https://www.codechef.com/users/saumaditya_24">
+    <img src="https://img.shields.io/badge/CodeChef-saumaditya__24-5B4638?style=for-the-badge&logo=codechef&logoColor=white" />
+  </a>
+  <a href="https://atcoder.jp/users/SAUMADITYA_CSE">
+    <img src="https://img.shields.io/badge/AtCoder-SAUMADITYA__CSE-222222?style=for-the-badge&logo=atcoder&logoColor=white" />
+  </a>
+  <a href="https://www.geeksforgeeks.org/profile/saumyachakr2dml">
+    <img src="https://img.shields.io/badge/GeeksforGeeks-saumyachakr2dml-2F8D46?style=for-the-badge&logo=geeksforgeeks&logoColor=white" />
+  </a>
+</p>
+
+---
+
+### Quantitative CP Analytics
+<p align="center">
+  <img src="./assets/platform_comparison.svg" width="85%" />
+</p>
+<p align="center">
+  <img src="./assets/cf_rating_history.svg" width="49%" />
+  <img src="./assets/cf_rating_histogram.svg" width="49%" />
+</p>
+<p align="center">
+  <img src="./assets/cf_tags_pie.svg" width="49%" />
+  <img src="./assets/cf_verdicts_pie.svg" width="49%" />
+</p>
+<p align="center">
+  <img src="./assets/lc_difficulty_pie.svg" width="49%" />
+</p>
+
+### Live LeetCode Heatmap
+<p align="center">
+  <img src="https://leetcard.jacoblin.cool/Saumaditya_2029?theme=dark&font=Fira%20Code&ext=heatmap" />
+</p>
 
 ---
 
@@ -48,12 +92,4 @@
 
 ### Contribution snake
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saumaditya-chakraborty/saumaditya-chakraborty/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/saumaditya-chakraborty/saumaditya-chakraborty/output/github-contribution-grid-snake.svg" />
-  <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/saumaditya-chakraborty/saumaditya-chakraborty/output/github-contribution-grid-snake.svg" />
-</picture>
-
-<!-- Animated Footer -->
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=100&section=footer" width="100%" />
-</p>
+  <source media="(prefers-color-scheme: dark)" srcset="
