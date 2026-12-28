@@ -1,20 +1,24 @@
 <!-- Full-width animated marquee header -->
 <p align="center">
-  <img src="./assets/profile_header.svg" alt="Saumaditya Chakraborty - Competitive Programmer, Go Backend Developer, NIT Durgapur" width="100%" />
+  <img src="./assets/profile_header.svg" alt="Saumaditya Chakraborty - Competitive Programmer, Backend Developer, NIT Durgapur" width="100%" />
 </p>
 
 ---
 
 ### About me
 - 🎓 **CSE Undergrad** at National Institute of Technology (NIT) Durgapur
-- ⚡ **Competitive Programming:** Codeforces (`saumya_CSE`), LeetCode (`Saumaditya_2029`), CodeChef (`saumaditya_24`), AtCoder (`SAUMADITYA_CSE`), GeeksforGeeks (`saumyachakr2dml`)
+- ⚡ **Competitive Programming:** Codeforces (`saumya_CSE`), LeetCode (`Saumaditya_2029`), CodeChef (`saumaditya_24`), AtCoder (`SAUMADITYA_CSE`), GeeksforGeeks (`saumyachakr2dml`), and Codolio (`Saumaditya_2029`)
 - 🛠️ **Building:** Full-stack web apps with Go & Next.js (including *worksphere* and *EDUJEE*)
 - 🌱 **Open Source:** GSSoC 2026 contributor
+- 🎙️ **Community:** Quizzing & design at QUIZINC
 
 ---
 
 ### Competitive Programming Profiles
 <p>
+  <a href="https://codolio.com/profile/Saumaditya_2029">
+    <img src="https://img.shields.io/badge/Codolio-Saumaditya__2029-0F172A?style=for-the-badge&logoColor=white" alt="Codolio" />
+  </a>
   <a href="https://codeforces.com/profile/saumya_CSE">
     <img src="https://img.shields.io/badge/Codeforces-saumya__CSE-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white" alt="Codeforces" />
   </a>
@@ -32,25 +36,36 @@
   </a>
 </p>
 
+### Codolio Hub
+<p align="center">
+  <a href="https://codolio.com/profile/Saumaditya_2029">
+    <img src="https://img.shields.io/badge/Unified_CP_Dashboard-codolio.com%2Fprofile%2FSaumaditya__2029-111827?style=for-the-badge" alt="Codolio Unified Dashboard" />
+  </a>
+</p>
+
 ---
 
 ### Quantitative CP Analytics
 <p align="center">
-  <img src="./assets/platform_comparison.svg" alt="Platform comparison" width="85%" />
+  <img src="./assets/platform_comparison.svg" alt="Cross-platform problems solved comparison" width="85%" />
 </p>
 <p align="center">
   <img src="./assets/cf_rating_history.svg" alt="Codeforces rating history" width="49%" />
-  <img src="./assets/cf_rating_histogram.svg" alt="Codeforces rating histogram" width="49%" />
+  <img src="./assets/cf_rating_histogram.svg" alt="Codeforces problem rating histogram" width="49%" />
 </p>
 <p align="center">
-  <img src="./assets/cf_tags_pie.svg" alt="Codeforces tags breakdown" width="49%" />
-  <img src="./assets/cf_verdicts_pie.svg" alt="Codeforces verdicts breakdown" width="49%" />
+  <img src="./assets/cf_tags_pie.svg" alt="Top 10 Codeforces problem tags" width="49%" />
+  <img src="./assets/cf_verdicts_pie.svg" alt="Codeforces submission verdicts" width="49%" />
 </p>
 <p align="center">
   <img src="./assets/lc_difficulty_pie.svg" alt="LeetCode difficulty breakdown" width="49%" />
 </p>
 
-### Live LeetCode Heatmap
+> Note: CodeChef and GeeksforGeeks counts are synced via GitHub Actions with `data/cp_cache.json` fallback whenever live or Codolio scraping is blocked on CI runners.
+
+---
+
+### LeetCode Snapshot
 <p align="center">
   <img src="https://leetcard.jacoblin.cool/Saumaditya_2029?theme=dark&font=Fira%20Code" alt="LeetCode stats card" />
 </p>
