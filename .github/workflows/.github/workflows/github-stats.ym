@@ -1,8 +1,18 @@
-name: Generate GitHub Stats SVGs
+
+name: Update CP Analytics
+
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "0 0 * * *"
+
   workflow_dispatch:
+
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "assets/**"
+      - "data/cp_cache.json"
 
 permissions:
   contents: write
@@ -10,20 +20,52 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
-          python-version: "3.12"
-      - name: Generate stats & top languages SVGs
+          persist-credentials: true
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests matplotlib numpy
+
+      - name: Generate CP Analytics
+        run: python scripts/generate_cp_stats.py
+
+      - name: Generate GitHub Stats and Top Languages
+        run: python scripts/scripts/generate_github_svgs.py
         env:
+          GH_USER: ${{ github.repository_owner }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_USER: saumaditya-chakraborty
-        run: python scripts/generate_github_svgs.py
-      - name: Commit SVGs
+
+      - name: Verify generated SVGs
+        run: |
+          echo "Verifying generated files..."
+
+          test -s assets/platform_comparison.svg
+          test -s assets/github-stats.svg
+          test -s assets/top-langs.svg
+
+          echo "All SVG files exist!"
+
+      - name: Commit and Push Updated Statistics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/github-stats.svg assets/top-langs.svg
-          git diff --cached --quiet || git commit -m "chore: update GitHub stats SVGs"
-          git push
+
+          git add assets/*.svg data/cp_cache.json
+
+          if git diff --cached --quiet; then
+            echo "No changes detected."
+          else
+            git commit -m "Update GitHub and CP statistics"
+            git push
+          fi
