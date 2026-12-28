@@ -1,16 +1,59 @@
-## Hi there 👋
+<!-- Animated Header -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=180&section=header&text=Saumaditya%20Chakraborty&fontSize=38&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=CSE%20Undergrad%20%40%20NIT%20Durgapur%20%7C%20CP%20%26%20Full-Stack&descAlignY=58&descSize=16" width="100%" />
+</p>
 
-<!--
-**saumaditya-chakraborty/saumaditya-chakraborty** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<!-- Animated Typing SVG -->
+<p align="center">
+  <a href="https://git.io/typing-svg">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=38BDF8&center=true&vCenter=true&width=600&lines=Competitive+Programmer+(C%2B%2B);Backend+Developer+(Go+%7C+Fiber+%7C+PostgreSQL);Building+full-stack+apps+with+Next.js;Quizzing+%26+Design+%40+QUIZINC" alt="Typing SVG" />
+  </a>
+</p>
 
-Here are some ideas to get you started:
+---
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### About me
+- 🎓 **CSE Undergrad** at National Institute of Technology (NIT) Durgapur
+- ⚡ **Competitive Programming:** Active on Codeforces (`saumya_CSE`), LeetCode, CodeChef, and AtCoder
+- 🛠️ **Building:** Full-stack web apps with Go & Next.js (including *worksphere* and *EDUJEE*)
+- 🌱 **Open Source:** GSSoC 2026 contributor
+
+---
+
+### Tech stack
+<p>
+  <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" />
+  <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" />
+  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" />
+  <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" />
+  <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" />
+  <img src="https://img.shields.io/badge/LaTeX-008080?style=for-the-badge&logo=latex&logoColor=white" />
+  <img src="https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" />
+  <img src="https://img.shields.io/badge/Photoshop-31A8FF?style=for-the-badge&logo=adobephotoshop&logoColor=white" />
+</p>
+
+---
+
+### GitHub stats
+<p align="center">
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=saumaditya-chakraborty&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" />
+  <img height="170" src="https://github-readme-streak-stats.herokuapp.com/?user=saumaditya-chakraborty&theme=tokyonight&hide_border=true&background=0d1117" />
+</p>
+
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=saumaditya-chakraborty&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" />
+</p>
+
+---
+
+### Contribution snake
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saumaditya-chakraborty/saumaditya-chakraborty/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/saumaditya-chakraborty/saumaditya-chakraborty/output/github-contribution-grid-snake.svg" />
+  <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/saumaditya-chakraborty/saumaditya-chakraborty/output/github-contribution-grid-snake.svg" />
+</picture>
+
+<!-- Animated Footer -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=100&section=footer" width="100%" />
+</p>
